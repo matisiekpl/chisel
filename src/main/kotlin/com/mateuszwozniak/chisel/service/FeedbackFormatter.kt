@@ -39,7 +39,9 @@ class FeedbackFormatter(private val displayPath: String) {
         } else {
             ""
         }
-        return precedence + "Apply all of this without asking me to choose between the two, " +
-            "write the file again, and carry these decisions into every file you touch afterwards."
+        return precedence + "If any of my comments asks a question, answer every question in your " +
+            "reply, do not write the file again, and stop to wait for my next message. Otherwise apply " +
+            "all of this without asking me to choose between the two, write the file again, and carry " +
+            "these decisions into every file you touch afterwards."
     }
 }
