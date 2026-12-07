@@ -26,6 +26,7 @@ object ClaudeTitles {
             .withWorkDirectory(workingDirectory)
             .withCharset(StandardCharsets.UTF_8)
             .withParentEnvironmentType(GeneralCommandLine.ParentEnvironmentType.CONSOLE)
+            .let(ClaudeProfile::applyTo)
         val output = runCatching {
             val handler = CapturingProcessHandler(command)
             handler.processInput.use { it.write((INSTRUCTION + prompt).toByteArray(StandardCharsets.UTF_8)) }

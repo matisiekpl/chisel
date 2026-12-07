@@ -12,7 +12,6 @@ import java.nio.channels.FileChannel
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Path
-import java.nio.file.Paths
 import java.nio.file.StandardOpenOption
 import java.time.Instant
 import kotlin.io.path.name
@@ -99,7 +98,7 @@ object ClaudeSessions {
     private fun directoryFor(projectPath: String?): Path? {
         val path = projectPath?.takeIf { it.isNotBlank() } ?: return null
         val slug = path.map { if (it.isLetterOrDigit()) it else '-' }.joinToString("")
-        return Paths.get(System.getProperty("user.home"), ".claude", "projects", slug)
+        return ClaudeProfile.directory.resolve("projects").resolve(slug)
     }
 
     private fun read(file: Path): TerminalSession? {

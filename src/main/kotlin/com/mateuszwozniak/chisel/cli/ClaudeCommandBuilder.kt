@@ -18,6 +18,7 @@ class ClaudeCommandBuilder(
             .withCharset(StandardCharsets.UTF_8)
             .withParentEnvironmentType(GeneralCommandLine.ParentEnvironmentType.CONSOLE)
             .withEnvironment(CHECKPOINTING_VARIABLE, "true")
+            .let(ClaudeProfile::applyTo)
 
         commandLine.addParameters(BASE_PARAMETERS)
         ChiselPaths.ensureRoot()?.let { commandLine.addParameters("--add-dir", it.toString()) }

@@ -23,6 +23,7 @@ class ChiselSettings : SimplePersistentStateComponent<ChiselSettings.Model>(Mode
         var allowMcpInPlanMode by property(true)
         var autoAcceptReadOnlyCommands by property(true)
         var autoOpenSubagents by property(true)
+        var configurationDirectory by string("")
     }
 
     var defaultMode: AgentMode
@@ -71,6 +72,12 @@ class ChiselSettings : SimplePersistentStateComponent<ChiselSettings.Model>(Mode
         get() = state.autoOpenSubagents
         set(value) {
             state.autoOpenSubagents = value
+        }
+
+    var configurationDirectory: String
+        get() = state.configurationDirectory ?: ""
+        set(value) {
+            state.configurationDirectory = value
         }
 
     fun modelFor(mode: AgentMode): AgentModel =

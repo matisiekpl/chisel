@@ -10,7 +10,6 @@ import com.mateuszwozniak.chisel.protocol.obj
 import com.mateuszwozniak.chisel.protocol.string
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
-import java.nio.file.Paths
 
 object ClaudeCredentials {
 
@@ -32,7 +31,7 @@ object ClaudeCredentials {
             "security",
             "find-generic-password",
             "-s",
-            KEYCHAIN_SERVICE,
+            ClaudeProfile.keychainService,
             "-a",
             System.getProperty("user.name"),
             "-w",
@@ -43,12 +42,10 @@ object ClaudeCredentials {
     }
 
     private fun fromFile(): String? {
-        val file = Paths.get(System.getProperty("user.home"), ".claude", ".credentials.json")
+        val file = ClaudeProfile.directory.resolve(".credentials.json")
         if (!Files.isReadable(file)) return null
         return runCatching { Files.readString(file) }.getOrNull()
     }
-
-    private const val KEYCHAIN_SERVICE = "Claude Code-credentials"
 
     private const val TIMEOUT = 5_000
 }

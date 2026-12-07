@@ -3,12 +3,14 @@ package com.mateuszwozniak.chisel.ui
 import com.intellij.openapi.options.BoundConfigurable
 import com.intellij.openapi.ui.ComboBox
 import com.intellij.openapi.ui.DialogPanel
+import com.intellij.openapi.util.io.FileUtil
 import com.intellij.ui.SimpleListCellRenderer
 import com.intellij.ui.dsl.builder.Cell
 import com.intellij.ui.dsl.builder.Row
 import com.intellij.ui.dsl.builder.bindItem
 import com.intellij.ui.dsl.builder.bindSelected
 import com.intellij.ui.dsl.builder.panel
+import com.mateuszwozniak.chisel.cli.ClaudeProfile
 import com.mateuszwozniak.chisel.model.AgentMode
 import com.mateuszwozniak.chisel.model.AgentModel
 import com.mateuszwozniak.chisel.model.EffortLevel
@@ -20,6 +22,15 @@ class ChiselConfigurable : BoundConfigurable("Chisel") {
     private val settings = ChiselSettings.getInstance()
 
     override fun createPanel(): DialogPanel = panel {
+        row("Claude profile:") {
+            comboBox(ClaudeProfile.available())
+                .applyToComponent {
+                    renderer = SimpleListCellRenderer.create("") { directory: String ->
+                        if (directory.isBlank()) "Default (~/.claude)" else FileUtil.getLocationRelativeToUserHome(directory)
+                    }
+                }
+                .bind(settings::configurationDirectory)
+        }
         row("Default mode:") { modeBox(settings::defaultMode) }
         group("Plan") {
             row("Model:") { modelBox(settings::planModel) }
@@ -48,7 +59,7 @@ class ChiselConfigurable : BoundConfigurable("Chisel") {
                 .comment("When off, the chat shows a notice for each started subagent.")
         }
         row {
-            comment("The mode, model and effort apply to conversations started after the change.")
+            comment("The profile, mode, model and effort apply to conversations started after the change.")
         }
     }
 
