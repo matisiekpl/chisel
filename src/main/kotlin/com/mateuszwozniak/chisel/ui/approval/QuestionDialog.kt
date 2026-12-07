@@ -29,6 +29,7 @@ import javax.swing.JComponent
 import javax.swing.JPanel
 import javax.swing.JRadioButton
 import javax.swing.JToggleButton
+import javax.swing.ScrollPaneConstants
 import javax.swing.event.DocumentEvent
 import javax.swing.text.JTextComponent
 
@@ -45,7 +46,9 @@ class QuestionDialog(
 
     private val body = JPanel(BorderLayout())
 
-    private val scroll = ScrollPaneFactory.createScrollPane(body, true)
+    private val scroll = ScrollPaneFactory.createScrollPane(body, true).apply {
+        horizontalScrollBarPolicy = ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER
+    }
 
     private var index = 0
 
@@ -176,7 +179,7 @@ class QuestionDialog(
             if (question.header.isNotEmpty()) {
                 add(JBLabel(question.header).apply { foreground = UIUtil.getContextHelpForeground() })
             }
-            add(JBLabel("<html><b>" + escape(question.question) + "</b></html>"))
+            add(JBLabel(wrapped("<b>" + escape(question.question) + "</b>", TEXT_WIDTH)))
 
             val group = if (question.multiSelect) null else ButtonGroup()
             question.options.forEach { option ->
@@ -228,7 +231,7 @@ class QuestionDialog(
         }
 
         private fun describe(text: String, button: JToggleButton): JBLabel =
-            JBLabel("<html>" + escape(text) + "</html>").apply {
+            JBLabel(wrapped(escape(text), TEXT_WIDTH - INDENT)).apply {
                 foreground = UIUtil.getContextHelpForeground()
                 cursor = Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
                 addMouseListener(object : MouseAdapter() {
@@ -242,6 +245,9 @@ class QuestionDialog(
             wrapper.add(component, BorderLayout.CENTER)
             return wrapper
         }
+
+        private fun wrapped(content: String, width: Int): String =
+            "<html><div style='width: " + JBUI.scale(width) + "px'>" + content + "</div></html>"
 
         private fun escape(text: String): String = text
             .replace("&", "&amp;")
@@ -257,6 +263,7 @@ class QuestionDialog(
         const val OTHER_LABEL = "Other"
         const val SECTION_GAP = 4
         const val WIDTH = 620
+        const val TEXT_WIDTH = 590
         const val MAX_HEIGHT = 520
         const val PADDING = 16
         const val GAP = 10
