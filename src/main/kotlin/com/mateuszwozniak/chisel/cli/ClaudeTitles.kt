@@ -16,7 +16,7 @@ object ClaudeTitles {
             executable.toString(),
             "-p",
             "--model",
-            AgentModel.HAIKU.alias,
+            AgentModel.HAIKU.id,
             "--no-session-persistence",
             "--tools",
             "",

@@ -24,7 +24,7 @@ class ClaudeCommandBuilder(
         ChiselPaths.ensureRoot()?.let { commandLine.addParameters("--add-dir", it.toString()) }
         commandLine.addParameters("--permission-mode", options.mode.permissionMode)
         commandLine.addParameters("--allowedTools", AUTO_APPROVED_TOOLS)
-        commandLine.addParameters("--model", options.model.alias)
+        commandLine.addParameters("--model", options.model.id)
         commandLine.addParameters("--effort", options.effort.value)
         if (options.mode == AgentMode.IMPLEMENTATION) {
             commandLine.addParameters("--append-system-prompt", IMPLEMENTATION_PROMPT)
